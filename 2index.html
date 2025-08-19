@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nova — Enhanced Landing</title>
+<style>
+:root{
+--bg:#0a0a0c;
+--card:#101014;
+--accent:#e11d2b;
+--muted:#9aa0a6;
+--glass: rgba(255,255,255,0.05);
+--radius:16px;
+--maxw:1200px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+background: radial-gradient(800px 600px at 80% 20%, rgba(225,29,43,0.08), transparent),
+            radial-gradient(1000px 700px at 20% 80%, rgba(255,255,255,0.05), transparent),
+            #050507 url("https://www.transparenttextures.com/patterns/stardust.png");
+color:#e6e6e6;
+line-height:1.45;
+padding:0 24px 32px;
+display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+}
+.wrap{width:100%;max-width:var(--maxw);}
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.72);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;margin-bottom:22px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff6b6b);display:grid;place-items:center;font-weight:700;color:white;font-size:16px;animation:floaty 4s ease-in-out infinite}
+.searchbar{flex:1;display:flex;align-items:center;gap:10px;max-width:680px;margin:0 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 12px}
+.searchbar input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:14px}
+.searchbar .chip{font-size:12px;color:#ddd;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;cursor:pointer}
+nav{display:flex;gap:10px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px}
+nav a:hover{color:white;background:rgba(255,255,255,.06)}
+.profile{display:flex;align-items:center;gap:10px}
+.login-btn{border:1px solid rgba(255,255,255,.12);background:transparent;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+
+.section{margin:18px 0}
+.section h2{margin:0 0 10px 0;font-size:22px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;transition:all 0.3s ease;cursor:pointer}
+.card:hover{transform:scale(1.03)}
+.thumb{width:100%;height:auto;border-radius:12px;transition:transform .35s ease;display:block}
+iframe.thumb{aspect-ratio:16/9;width:100%;border-radius:12px}
+.card video.thumb{border-radius:12px}
+.card:hover .thumb{transform:scale(1.05)}
+.card .meta{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;align-items:center}
+.pill{background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);color:#fff;padding:6px 10px;border-radius:999px;font-size:12px}
+
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.btn{padding:10px 14px;border-radius:12px;font-weight:600;border:0;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#ff6b6b);color:white}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.12);color:#fff}
+.drop{border:2px dashed rgba(255,255,255,.14);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.drag{background:rgba(255,255,255,.06)}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.modal .panel{width:100%;max-width:500px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px}
+.panel h3{margin:0 0 12px 0}
+.field{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.field input{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#fff}
+
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:var(--muted);flex-wrap:wrap}
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<header>
+<div class="brand"><div class="logo">N</div><div><div style="font-weight:700">Nova</div><div style="font-size:12px;color:var(--muted)">Creative UI Kit</div></div></div>
+<div class="searchbar"><span class="chip">Videos</span><input id="searchInput" placeholder="Search projects, movies or accounts…" /></div>
+<nav><a href="#projects">Projects</a><a href="#movies">Movies</a><a href="#accounts">Accounts</a></nav>
+<div class="profile" id="userProfile">
+<img id="userAvatar" src="" style="width:32px;height:32px;border-radius:50%;display:none">
+<span id="userName" style="display:none;color:white;margin-left:6px"></span>
+<button class="login-btn" id="openLogin">Log in</button>
+</div>
+</header>
+
+<section id="projects" class="section"><h2>Projects</h2><div class="grid" id="projectGrid"></div></section>
+<section id="movies" class="section"><h2>Movies</h2>
+<div class="toolbar"><button class="btn primary" id="addMovieBtn">+ Add Movie</button></div>
+<div class="grid" id="movieGrid"></div>
+</section>
+<section id="accounts" class="section"><h2>AI Accounts</h2>
+<div class="toolbar"><button class="btn primary" id="addAccountBtn">+ Add Account</button></div>
+<div id="accountList"></div>
+</section>
+
+<section class="section"><h2>Upload Media</h2><div class="drop" id="uploadZone">Click or drag files here to upload images/videos</div></section>
+
+<footer><small>© Nova 2025 • Crafted with ♥</small><small class="muted">v4 • Enhanced UI</small></footer>
+</div>
+
+<!-- Modal：表单 & 登录 -->
+<div id="formModal" class="modal">
+<div class="panel">
+<h3 id="formTitle">Add Item</h3>
+<div class="field"><label>Title</label><input id="formTitleInput"></div>
+<div class="field"><label>Link (URL)</label><input id="formLinkInput"></div>
+<div class="field"><label>Poster (Image URL)</label><input id="formPosterInput"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+<button class="btn ghost" id="formCancel">Cancel</button>
+<button class="btn primary" id="formSave">Save</button>
+</div>
+</div>
+</div>
+
+<div id="authModal" class="modal">
+<div class="panel">
+<h3>Login</h3>
+<div class="field"><label>Email</label><input id="authEmail"></div>
+<div class="field"><label>Password</label><input id="authPass" type="password"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+<button class="btn ghost" id="authCancel">Cancel</button>
+<button class="btn primary" id="authSubmit">Login</button>
+</div>
+<div id="loginHistory" class="muted" style="margin-top:10px;font-size:12px"></div>
+</div>
+</div>
+
+<script>
+// ------------------ 工具函数 ------------------
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// ------------------ 系统状态 ------------------
+const state = {
+  user: JSON.parse(localStorage.getItem('nova_user')) || null,
+  users: JSON.parse(localStorage.getItem('nova_users')) || [],
+  projects: [{title:'Amazon Cloud Project', href:'#', poster:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format'}],
+  movies: JSON.parse(localStorage.getItem('nova_movies')) || [],
+  accounts: JSON.parse(localStorage.getItem('nova_accounts')) || [],
+  loginHistory: JSON.parse(localStorage.getItem('nova_loginHistory')) || []
+};
+
+// ------------------ 渲染函数 ------------------
+function renderProjects(){ $('#projectGrid').innerHTML=state.projects.map(p=>card(p,'project')).join(''); }
+
+function renderMovies(){ 
+  $('#movieGrid').innerHTML=state.movies.map(m=>card(m,'movie')).join(''); 
+  $$('video.thumb').forEach(v=>v.controls=true);
+}
+
+function renderAccounts(){ 
+  $('#accountList').innerHTML=state.accounts.map((acc,i)=>`
+  <div class="account-item" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:8px;background:#111;border-radius:8px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <img src="${acc.avatar||`https://i.pravatar.cc/40?img=${i+1}`}" style="width:40px;height:40px;border-radius:50%">
+      <div>
+        <b>${acc.name}</b><br>
+        <small>${acc.email||acc.link||''}</small><br>
+        <small style="color:lime">${acc.online?'Online':'Offline'}</small>
+      </div>
+    </div>
+    <div>
+      <button onclick="sendMail('${acc.email||''}','Hello from Nova','Hi ${acc.name}, this is a test message')" 
+        style="margin-right:6px;background:#007bff;color:#fff;border:0;padding:4px 10px;border-radius:6px;cursor:pointer">✉</button>
+      <button onclick="deleteAccount(${i})" style="background:#dc3545;color:#fff;border:0;padding:4px 10px;border-radius:6px;cursor:pointer">🗑</button>
+    </div>
+  </div>`).join('')||'<p class="muted">No accounts yet.</p>';
+}
+
+// ------------------ 通用 card ------------------
+function card(item,type='movie'){
+  let media = '';
+  const isVideo = item.href && item.href.match(/\.(mp4|webm|ogg)$/i);
+  const isYouTube = item.href && item.href.includes('youtube.com');
+
+  if(isVideo){
+    media = `<video class="thumb" src="${item.href}" controls poster="${item.poster||''}"></video>`;
+  } else if(isYouTube){
+    const videoId = item.href.split('v=')[1]?.split('&')[0];
+    media = `<iframe class="thumb" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+  } else {
+    media = `<img class="thumb" src="${item.poster||'https://via.placeholder.com/400x250'}"/>`;
+  }
+
+  return `
+    <div class="card" onclick="window.open('${item.href}','_blank')">
+      ${media}
+      <div class="meta"><span class="pill">${type==='movie'?'Open':'View'}</span></div>
+    </div>
+  `;
+}
+
+// ------------------ 通用表单 ------------------
+let formMode = null;
+$('#addMovieBtn').onclick=()=>openForm('movie');
+$('#addAccountBtn').onclick=()=>openForm('account');
+function openForm(mode){
+  formMode=mode; 
+  $('#formTitle').textContent=mode==='movie'?'Add Movie':'Add Account'; 
+  $('#formModal').style.display='flex';
+}
+$('#formCancel').onclick=()=>$('#formModal').style.display='none';
+$('#formSave').onclick=()=>{
+  const t=$('#formTitleInput').value,l=$('#formLinkInput').value,p=$('#formPosterInput').value;
+  if(formMode==='movie'){
+    state.movies.push({title:t,href:l,poster:p});
+    localStorage.setItem('nova_movies',JSON.stringify(state.movies));
+  } else {
+    state.accounts.push({name:t,link:l,email:l,avatar:`https://i.pravatar.cc/40?img=${state.accounts.length+1}`,online:false});
+    localStorage.setItem('nova_accounts',JSON.stringify(state.accounts));
+  }
+  $('#formModal').style.display='none'; renderMovies(); renderAccounts();
+}
+
+// ------------------ 登录 ------------------
+$('#openLogin').onclick=()=>$('#authModal').style.display='flex';
+$('#authCancel').onclick=()=>$('#authModal').style.display='none';
+$('#authSubmit').onclick=()=>{
+  const email=$('#authEmail').value,pass=$('#authPass').value;
+  if(!email||!pass){alert('fill all');return;}
+  state.user={email,avatar:`https://i.pravatar.cc/40?img=${Math.floor(Math.random()*70)+1}`,online:true};
+  state.loginHistory.push({email,time:new Date().toLocaleString()});
+  localStorage.setItem('nova_user',JSON.stringify(state.user));
+  localStorage.setItem('nova_loginHistory',JSON.stringify(state.loginHistory));
+  $('#loginHistory').innerHTML='Recent logins:<br>'+state.loginHistory.map(h=>`${h.email} @ ${h.time}`).join('<br>');
+  $('#authModal').style.display='none';
+  alert("Login successful! Welcome, "+email);
+  // 更新 header 显示
+  $('#openLogin').style.display='none';
+  $('#userAvatar').style.display='inline-block'; $('#userAvatar').src=state.user.avatar;
+  $('#userName').style.display='inline'; $('#userName').textContent=email;
+};
+
+// ------------------ 上传 ------------------
+const uploadZone = $('#uploadZone');
+uploadZone.addEventListener('click',()=>alert("Here you can integrate real upload logic."));
+uploadZone.addEventListener('dragover', e=>{ e.preventDefault(); uploadZone.classList.add('drag'); });
+uploadZone.addEventListener('dragleave', ()=>uploadZone.classList.remove('drag'));
+uploadZone.addEventListener('drop', e=>{ 
+  e.preventDefault(); uploadZone.classList.remove('drag'); 
+  alert('Files dropped: '+Array.from(e.dataTransfer.files).map(f=>f.name).join(', '));
+});
+
+// ------------------ 发邮件 ------------------
+function sendMail(to,subject,body){
+  window.location.href=`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// ------------------ 删除账户 ------------------
+function deleteAccount(i){
+  if(confirm("Delete this account?")){
+    state.accounts.splice(i,1);
+    localStorage.setItem('nova_accounts',JSON.stringify(state.accounts));
+    renderAccounts();
+  }
+}
+
+// ------------------ 初次渲染 ------------------
+renderProjects(); renderMovies(); renderAccounts();
+</script>
+</body>
+</html>
